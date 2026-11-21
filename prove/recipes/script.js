@@ -281,6 +281,32 @@ const recipes = [
 	}
 ]
 
+//contstants
+const mainInnerHtml = document.querySelector('main')
+const searchSubmit = document.querySelector('button')
+const searchQuery = document.getElementById('search')
+const searchForm = document.querySelector('form')
+
+
+// function for ratings
+function rating(int) {
+	let stars = '';
+	for (let i = 0; i < 5; i++) {
+		if (i < int) {
+			stars += '<span aria-hidden="true" class="icon-star">⭐</span>';
+			console.log('+star', i)
+		}
+		else {
+			stars += '<span aria-hidden="true" class="icon-star-empty">☆</span>';
+			console.log('-star', i)
+		}
+		console.log(stars)
+	}
+	return stars;
+
+}
+
+// function for recipe template
 function recipeTemplate(recipe) {
 	return `
 	<section class="recipe-card">
@@ -293,28 +319,18 @@ function recipeTemplate(recipe) {
                 </div>
                 <h2>${recipe.name}</h2>
                 <span class="rating" role="img" aria-label="Rating: 4 out of 5 stars">
-                    <span aria-hidden="true" class="icon-star">⭐</span>
-                    <span aria-hidden="true" class="icon-star">⭐</span>
-                    <span aria-hidden="true" class="icon-star">⭐</span>
-                    <span aria-hidden="true" class="icon-star">⭐</span>
-                    <span aria-hidden="true" class="icon-star-empty">☆</span>
+				${rating(recipe.rating)}
                 </span>
                 <p class="recipe-desc">${recipe.description}</p>
             </div>
         </section>
 		`
 }
-//contstants
-const mainInnerHtml = document.querySelector('main')
-const searchSubmit = document.querySelector('button')
-const searchQuery = document.getElementById('search')
-const searchForm = document.querySelector('form')
 
 // TODO: show random recipe when first loading page
-const random = Math.floor(Math.random(recipes.length))
+const random = Math.floor(Math.random() * recipes.length)
 const randomRecipe = recipes[random]
-
-
+console.log(randomRecipe)
 mainInnerHtml.innerHTML = recipeTemplate(randomRecipe)
 
 
@@ -331,4 +347,5 @@ function search(query) {
 	const tagResult = recipes.filter(recipe => recipe.tags.some(tag => tag.toLowerCase().includes(query.toLowerCase())));
 	const result = [...nameResult, ...descResult, ...tagResult];
 	console.log(result);
+	return result;
 }
