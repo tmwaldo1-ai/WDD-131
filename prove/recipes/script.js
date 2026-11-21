@@ -280,12 +280,43 @@ const recipes = [
 		rating: 4
 	}
 ]
-// TODO: show random recipe when first loading page
 
+function recipeTemplate(recipe) {
+	return `
+	<section class="recipe-card">
+            <div class="cardimg">
+                <img src=${recipe.image}>
+            </div>
+            <div class="cardinfo">
+                <div class="tag">
+                    <span>${recipe.tags.join('</span><span>')}</span>
+                </div>
+                <h2>${recipe.name}</h2>
+                <span class="rating" role="img" aria-label="Rating: 4 out of 5 stars">
+                    <span aria-hidden="true" class="icon-star">⭐</span>
+                    <span aria-hidden="true" class="icon-star">⭐</span>
+                    <span aria-hidden="true" class="icon-star">⭐</span>
+                    <span aria-hidden="true" class="icon-star">⭐</span>
+                    <span aria-hidden="true" class="icon-star-empty">☆</span>
+                </span>
+                <p class="recipe-desc">${recipe.description}</p>
+            </div>
+        </section>
+		`
+}
 //contstants
+const mainInnerHtml = document.querySelector('main')
 const searchSubmit = document.querySelector('button')
 const searchQuery = document.getElementById('search')
 const searchForm = document.querySelector('form')
+
+// TODO: show random recipe when first loading page
+const random = Math.floor(Math.random(recipes.length))
+const randomRecipe = recipes[random]
+
+
+mainInnerHtml.innerHTML = recipeTemplate(randomRecipe)
+
 
 //event listener for search bar
 searchForm.addEventListener('submit', function (event) {
