@@ -288,25 +288,21 @@ const searchQuery = document.getElementById('search')
 const searchForm = document.querySelector('form')
 
 
-// function for ratings
+//function for ratings
 function rating(int) {
 	let stars = '';
 	for (let i = 0; i < 5; i++) {
 		if (i < int) {
 			stars += '<span aria-hidden="true" class="icon-star">⭐</span>';
-			console.log('+star', i)
 		}
 		else {
 			stars += '<span aria-hidden="true" class="icon-star-empty">☆</span>';
-			console.log('-star', i)
 		}
-		console.log(stars)
 	}
 	return stars;
-
 }
 
-// function for recipe template
+//function for recipe template
 function recipeTemplate(recipe) {
 	return `
 	<section class="recipe-card">
@@ -327,17 +323,20 @@ function recipeTemplate(recipe) {
 		`
 }
 
-// TODO: show random recipe when first loading page
-const random = Math.floor(Math.random() * recipes.length)
-const randomRecipe = recipes[random]
-console.log(randomRecipe)
-mainInnerHtml.innerHTML = recipeTemplate(randomRecipe)
+//show random recipe when first loading page
+const random = Math.floor(Math.random() * recipes.length);
+const randomRecipe = recipes[random];
+console.log(randomRecipe);
+mainInnerHtml.innerHTML = recipeTemplate(randomRecipe);
 
 
 //event listener for search bar
 searchForm.addEventListener('submit', function (event) {
-	event.preventDefault(); // Call preventDefault on the event object
-	search(searchQuery.value);
+	event.preventDefault(); // don't reload page
+	mainInnerHtml.innerHTML = "" // clear previous results
+	//display search results
+	const recipeSearchResults = search(searchQuery.value).map(recipe => recipeTemplate(recipe));
+	mainInnerHtml.innerHTML = recipeSearchResults.join('');
 });
 
 //search function
@@ -345,7 +344,7 @@ function search(query) {
 	const nameResult = recipes.filter(recipe => recipe.name.toLowerCase().includes(query.toLowerCase()));
 	const descResult = recipes.filter(recipe => recipe.description.toLowerCase().includes(query.toLowerCase()));
 	const tagResult = recipes.filter(recipe => recipe.tags.some(tag => tag.toLowerCase().includes(query.toLowerCase())));
-	const result = [...nameResult, ...descResult, ...tagResult];
-	console.log(result);
+	const result = [...new Set([...nameResult, ...descResult, ...tagResult])]; //Set makes sure there are no duplicate search results
 	return result;
-}
+};
+
