@@ -5,17 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather Station</title>
+    <link rel="stylesheet" href="weatherstyle.css">
 </head>
 
 <body>
     <header>
         <!--all that will go here is the logo and darkmode toggle-->
+        <img src="images/weatherstationlogo.png">
     </header>
     <main>
         <section class="livestats">
             <!--All of the sections with "XX" will be modified live by js-->
-            <p>📍 Rexburg, ID</p>
-            <p class="disclaimer">Note: all values listed were collected by the weather station. None of these are predictions.</p>
+            <div class="locinfo">
+                <p>📍 Rexburg, ID</p>
+                <p class="disclaimer">Note: all values listed were collected by the weather station. None of these are
+                    predictions.</p>
+            </div>
             <div class="tempcont">
                 <h3>Tempurature</h3>
                 <h1>XX°F</h1>
